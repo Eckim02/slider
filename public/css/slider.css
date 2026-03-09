@@ -1,0 +1,278 @@
+/* ===== Smart Slider Pro — Frontend Styles ===== */
+
+.ssp-slider-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    display: block;
+    user-select: none;
+}
+
+/* ---- Slides ---- */
+.ssp-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.ssp-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease, transform 0.6s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ssp-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+/* Transition types */
+.ssp-slider-wrapper[data-transition="slide"] .ssp-slide {
+    transform: translateX(100%);
+    transition: transform 0.6s cubic-bezier(.4,0,.2,1), opacity 0.1s;
+    opacity: 1;
+    visibility: visible;
+}
+.ssp-slider-wrapper[data-transition="slide"] .ssp-slide.active {
+    transform: translateX(0);
+}
+.ssp-slider-wrapper[data-transition="slide"] .ssp-slide.prev {
+    transform: translateX(-100%);
+}
+
+.ssp-slider-wrapper[data-transition="fade"] .ssp-slide {
+    transform: none;
+}
+
+.ssp-slider-wrapper[data-transition="zoom"] .ssp-slide {
+    transform: scale(1.08);
+    transition: opacity 0.7s ease, visibility 0.7s ease, transform 0.7s ease;
+}
+.ssp-slider-wrapper[data-transition="zoom"] .ssp-slide.active {
+    transform: scale(1);
+}
+
+/* ---- Overlay ---- */
+.ssp-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ---- Content ---- */
+.ssp-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    max-width: 800px;
+    padding: 40px 24px;
+    width: 100%;
+}
+
+.ssp-title {
+    font-size: clamp(28px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.ssp-description {
+    font-size: clamp(14px, 2vw, 20px);
+    line-height: 1.6;
+    margin: 0 0 28px;
+    opacity: 0.92;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.ssp-btn-wrap {
+    margin-top: 4px;
+}
+
+.ssp-cta-btn {
+    display: inline-block;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none !important;
+    letter-spacing: 0.4px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+.ssp-cta-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+    filter: brightness(1.08);
+}
+
+.ssp-cta-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* ---- Arrows ---- */
+.ssp-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: #fff;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+    outline: none;
+}
+
+.ssp-arrow:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.ssp-prev { left: 20px; }
+.ssp-next { right: 20px; }
+
+/* ---- Dots ---- */
+.ssp-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.ssp-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.25s ease, transform 0.25s ease, width 0.25s ease;
+    outline: none;
+}
+
+.ssp-dot.active {
+    background: #fff;
+    transform: scale(1.25);
+    width: 24px;
+    border-radius: 5px;
+}
+
+/* ---- Counter ---- */
+.ssp-counter {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 10;
+    background: rgba(0,0,0,0.4);
+    color: #fff;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ---- Animations ---- */
+.ssp-anim {
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.ssp-slide.active .ssp-anim {
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(.2,.8,.2,1);
+    animation-duration: 0.65s;
+}
+
+.ssp-slide.active .ssp-anim[data-anim="fadeInUp"] {
+    animation-name: sspFadeInUp;
+}
+.ssp-slide.active .ssp-anim[data-anim="fadeInDown"] {
+    animation-name: sspFadeInDown;
+}
+.ssp-slide.active .ssp-anim[data-anim="fadeInLeft"] {
+    animation-name: sspFadeInLeft;
+}
+.ssp-slide.active .ssp-anim[data-anim="fadeInRight"] {
+    animation-name: sspFadeInRight;
+}
+.ssp-slide.active .ssp-anim[data-anim="zoomIn"] {
+    animation-name: sspZoomIn;
+}
+.ssp-slide.active .ssp-anim[data-anim="none"] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+
+@keyframes sspFadeInUp {
+    from { opacity:0; transform:translateY(32px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+@keyframes sspFadeInDown {
+    from { opacity:0; transform:translateY(-32px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+@keyframes sspFadeInLeft {
+    from { opacity:0; transform:translateX(-40px); }
+    to   { opacity:1; transform:translateX(0); }
+}
+@keyframes sspFadeInRight {
+    from { opacity:0; transform:translateX(40px); }
+    to   { opacity:1; transform:translateX(0); }
+}
+@keyframes sspZoomIn {
+    from { opacity:0; transform:scale(0.82); }
+    to   { opacity:1; transform:scale(1); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .ssp-arrow {
+        width: 40px;
+        height: 40px;
+    }
+    .ssp-prev { left: 10px; }
+    .ssp-next { right: 10px; }
+    .ssp-cta-btn {
+        padding: 12px 28px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ssp-counter { display: none; }
+    .ssp-arrow { display: none; }
+}
